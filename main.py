@@ -7,8 +7,9 @@ class Fisherman:
         self.rod = rod
 
     def catch_fish(self, location):
-        if self.rod.possible_fish == location.fish[0]:
-            self.caught_fish.append(location.fish.pop(0))
+        caught_fish = location.get_fish(self.rod)
+        if caught_fish != None:
+            self.caught_fish.append(caught_fish)
         else:
             print("bad Rod")
 
@@ -56,6 +57,12 @@ class Location:
 
     def add_fish(self, fish):
         self.fish.append(fish)
+
+    def get_fish(self, rod):
+        for fish in self.fish:
+            if fish.type in rod.possible_fish:
+                self.fish.remove(fish)
+                return fish
 
 class Rod:
     def __init__(self, name = "", possible_fish = [fish_types[0], fish_types[1]], price = 0):
